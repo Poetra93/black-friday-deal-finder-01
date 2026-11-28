@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FridayLens — Black Friday Deal Finder</title>
+<meta name="description" content="FridayLens checks Black Friday and Cyber Monday prices at Amazon, Best Buy, Walmart and Target, and tells you which cuts are real.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="44" height="44"><circle cx="24" cy="24" r="21" fill="none" stroke="#f5b301" stroke-width="3"/><circle cx="24" cy="24" r="12" fill="none" stroke="#f5b301" stroke-width="2"/><line x1="24" y1="24" x2="36" y2="12" stroke="#f5b301" stroke-width="3" stroke-linecap="round"/><circle cx="38" cy="10" r="3" fill="#f5b301"/></svg>
+      </span>
+      <div>
+        <h1>FridayLens</h1>
+        <p class="tagline">Black Friday prices, checked — not just advertised.</p>
+      </div>
+    </div>
+    <p class="sale-window">Black Friday 27 Nov &ndash; Cyber Monday 30 Nov 2026 &middot; Prices checked <strong>28 Nov 2026</strong></p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro" aria-label="About this finder">
+    <p>Every deal below was read at the store or in a roundup that names the store and the price, on 28 November 2026. The discount is always computed from the two prices shown — never typed in. Each card carries a plain verdict: <strong>new low</strong>, <strong>strong price</strong>, <strong>routine sale</strong>, or <strong>inflated</strong> when the percentage leans on a list price the item never sold at.</p>
+  </section>
+
+  <section class="stats" aria-label="Summary">
+    <div class="stat"><span class="stat-num" id="stat-deals">0</span><span class="stat-label">deals tracked</span></div>
+    <div class="stat"><span class="stat-num" id="stat-saving">$0</span><span class="stat-label">total savings if you bought one of each</span></div>
+    <div class="stat"><span class="stat-num" id="stat-best">0%</span><span class="stat-label">biggest discount</span></div>
+    <div class="stat"><span class="stat-num" id="stat-newlow">0</span><span class="stat-label">new lows</span></div>
+  </section>
+
+  <section class="controls" aria-label="Search and filter">
+    <label class="search-box">
+      <span class="visually-hidden">Search deals</span>
+      <input type="search" id="search" placeholder="Search a product, brand or store&hellip;" autocomplete="off">
+    </label>
+    <div class="chip-row" id="category-chips" role="group" aria-label="Filter by category"></div>
+    <div class="select-row">
+      <label>Store
+        <select id="store-filter">
+          <option value="">All stores</option>
+        </select>
+      </label>
+      <label>Minimum discount
+        <select id="discount-filter">
+          <option value="0">Any discount</option>
+          <option value="20">20% off or more</option>
+          <option value="30">30% off or more</option>
+          <option value="40">40% off or more</option>
+          <option value="50">50% off or more</option>
+        </select>
+      </label>
+      <label>Sort by
+        <select id="sort">
+          <option value="discount">Best discount first</option>
+          <option value="saving">Biggest saving first</option>
+          <option value="price-low">Lowest price first</option>
+          <option value="price-high">Highest price first</option>
+        </select>
+      </label>
+    </div>
+  </section>
+
+  <p class="result-count" id="result-count" aria-live="polite"></p>
+  <section class="deal-grid" id="deal-grid" aria-label="Deals"></section>
+  <p class="empty" id="empty" hidden>No deals match that search. Try clearing a filter.</p>
+
+  <section class="method" aria-label="How the verdicts work">
+    <h2>How the verdicts work</h2>
+    <ul>
+      <li><span class="pill pill-new-low">New low</span> — a price a source confirms as the lowest it has seen for this item.</li>
+      <li><span class="pill pill-strong">Strong price</span> — a deep cut (usually 25% or more) against a price the item actually sold at.</li>
+      <li><span class="pill pill-routine">Routine sale</span> — a real discount, but a small one, or the price this item hits every sale.</li>
+      <li><span class="pill pill-inflated">Inflated</span> — the percentage is measured against a list or &ldquo;comparable&rdquo; value the item has not recently sold at. Read the note before trusting the number.</li>
+    </ul>
+    <p class="fine-print">Prices change fast on Black Friday weekend and stock runs out — always check the store page before you buy. FridayLens earns nothing from these links and takes no commission. Sources are named on every card.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>FridayLens — an independent Black Friday deal finder. Prices checked 28 Nov 2026 at Amazon, Best Buy, Walmart and Target.</p>
+    <p><a href="https://make.fun">make.fun</a></p>
+  </div>
+</footer>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-backdrop" id="modal-backdrop"></div>
+  <div class="modal-card">
+    <button class="modal-close" id="modal-close" aria-label="Close details">&times;</button>
+    <p class="modal-store" id="modal-store"></p>
+    <h2 id="modal-title"></h2>
+    <p class="modal-price"><span id="modal-sale"></span> <s id="modal-usual"></s> <span class="modal-save" id="modal-save"></span></p>
+    <p><span class="pill" id="modal-verdict"></span></p>
+    <p id="modal-note"></p>
+    <p class="modal-source" id="modal-source"></p>
+    <p><a class="btn" id="modal-link" href="#" target="_blank" rel="noopener">View deal at the store &nearr;</a></p>
+  </div>
+</div>
+
+<script src="deals-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

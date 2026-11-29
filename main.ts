@@ -25,8 +25,10 @@ function countFiles(dir: string): number {
   return n;
 }
 
-rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
+for (const entry of readdirSync(out)) {
+  rmSync(join(out, entry), { recursive: true, force: true });
+}
 const appFiles = copyTree("app");
 const shotFiles = copyTree("screenshots");
 if (!existsSync(join(out, "app", "index.html"))) {
